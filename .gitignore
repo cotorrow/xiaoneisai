@@ -1,0 +1,15 @@
+# 编译产物
+HEU-apriltag/build/
+HEU-apriltag/install/
+HEU-apriltag/log/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 媒体文件（26 MB，用 Git LFS 或单独存放）
+HEU-apriltag/media/
+
+# 编辑器临时文件
+*.swp
+*~
