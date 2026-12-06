@@ -53,7 +53,7 @@ void drawMarkerIds(cv::Mat & img,
   for (size_t i = 0; i < corners.size() && i < ids.size(); ++i) {
     const auto & c = corners[i];
     for (int j = 0; j < 4; ++j) {
-      cv::line(img, c[j], c[(j + 1) % 4], cv::Scalar(0, 255, 0), 2, cv::LINE_AA);
+      cv::line(img, c[j], c[(j + 1) % 4], cv::Scalar(178, 102, 255), 2, cv::LINE_AA);
     }
 
     cv::Point2f anchor = c[0];
