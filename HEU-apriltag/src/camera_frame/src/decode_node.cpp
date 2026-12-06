@@ -407,7 +407,7 @@ bool DecodeNode::estimatePoseMulti(const std::vector<std::vector<cv::Point2f>> &
       }
     }
 
-    if (rms[static_cast<size_t>(best_cont)] <= min_rms + 2.0) {
+    if (rms[static_cast<size_t>(best_cont)] <= min_rms + 5.0) {
       best = best_cont;
     } else {
       double min_r = 1e18;
@@ -423,8 +423,15 @@ bool DecodeNode::estimatePoseMulti(const std::vector<std::vector<cv::Point2f>> &
   const size_t b = static_cast<size_t>(best);
   rvec_out = cv::Vec3d(rvecs[b].at<double>(0), rvecs[b].at<double>(1), rvecs[b].at<double>(2));
   tvec_out = cv::Vec3d(tvecs[b].at<double>(0), tvecs[b].at<double>(1), tvecs[b].at<double>(2));
+  std::vector<cv::Point2f> proj;
+  cv::projectPoints(obj, rvec_out, tvec_out, K_, D_, proj);
+  double sum = 0.0;
+  for (size_t i = 0; i < proj.size(); ++i) {
+    const cv::Point2f dd = proj[i] - img[i];
+    sum += static_cast<double>(dd.x) * dd.x + static_cast<double>(dd.y) * dd.y;
+  }
   last_n_pts_ = obj.size();
-  last_rms_ = rms[b];
+  last_rms_ = proj.empty() ? 0.0 : std::sqrt(sum / static_cast<double>(proj.size()));
   return true;
 }
 

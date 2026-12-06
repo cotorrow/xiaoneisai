@@ -1,0 +1,437 @@
+[0.000000] (-) TimerEvent: {}
+[0.000074] (-) JobUnselected: {'identifier': 'interfaces'}
+[0.000094] (camera_frame) JobQueued: {'identifier': 'camera_frame', 'dependencies': OrderedDict()}
+[0.000109] (camera_frame) JobStarted: {'identifier': 'camera_frame'}
+[0.003496] (camera_frame) JobProgress: {'identifier': 'camera_frame', 'progress': 'cmake'}
+[0.004642] (camera_frame) Command: {'cmd': ['/usr/bin/cmake', '/home/cotorrow/dazuoye/HEU-apriltag/src/camera_frame', '-DAMENT_CMAKE_SYMLINK_INSTALL=1', '-DCMAKE_INSTALL_PREFIX=/home/cotorrow/dazuoye/install/camera_frame'], 'cwd': '/home/cotorrow/dazuoye/build/camera_frame', 'env': OrderedDict([('USER', 'cotorrow'), ('SHLVL', '0'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/cotorrow'), ('OLDPWD', '/mnt/c/Users/ASUS/Documents/deepseek-harness/default-workspace'), ('ROS_PYTHON_VERSION', '3'), ('WSL_DISTRO_NAME', 'Ubuntu'), ('WAYLAND_DISPLAY', 'wayland-0'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'cotorrow'), ('NAME', 'LAPTOP-BACV0GJI'), ('WSL_INTEROP', '/run/WSL/35877_interop'), ('PULSE_SERVER', 'unix:/mnt/wslg/PulseServer'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('TERM', 'xterm-256color'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/Windows/system32:/mnt/c/Windows:/mnt/c/Windows/System32/Wbem:/mnt/c/Windows/System32/WindowsPowerShell/v1.0/:/mnt/c/Windows/System32/OpenSSH/:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR:/mnt/c/Program Files/dotnet/:/mnt/c/Program Files (x86)/Microsoft SQL Server/160/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/160/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/Client SDK/ODBC/170/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/160/DTS/Binn/:/mnt/c/Program Files (x86)/Windows Kits/8.1/Windows Performance Toolkit/:/mnt/c/Program Files/Tailscale/:/mnt/c/Users/ASUS/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/ASUS/AppData/Local/Python/bin:/mnt/d/Microsoft VS Code/bin:/mnt/c/Users/ASUS/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin:/mnt/d/Microsoft VS Code/bin/copilot-shim'), ('XDG_RUNTIME_DIR', '/mnt/wslg/runtime-dir'), ('DISPLAY', ':0'), ('LANG', 'C.UTF-8'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('PWD', '/home/cotorrow/dazuoye/build/camera_frame'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('WSL2_GUI_APPS_ENABLED', '1'), ('HOSTTYPE', 'x86_64'), ('WSLENV', ''), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[0.095504] (-) TimerEvent: {}
+[0.195803] (-) TimerEvent: {}
+[0.250042] (camera_frame) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[0.295929] (-) TimerEvent: {}
+[0.396212] (-) TimerEvent: {}
+[0.496537] (-) TimerEvent: {}
+[0.596901] (-) TimerEvent: {}
+[0.697336] (-) TimerEvent: {}
+[0.738855] (camera_frame) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[0.797824] (-) TimerEvent: {}
+[0.898422] (-) TimerEvent: {}
+[0.998694] (-) TimerEvent: {}
+[1.099144] (-) TimerEvent: {}
+[1.131730] (camera_frame) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[1.199507] (-) TimerEvent: {}
+[1.299927] (-) TimerEvent: {}
+[1.316608] (camera_frame) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[1.323664] (camera_frame) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[1.324420] (camera_frame) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[1.326156] (camera_frame) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[1.330544] (camera_frame) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[1.400059] (-) TimerEvent: {}
+[1.488604] (camera_frame) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[1.495828] (camera_frame) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[1.496140] (camera_frame) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[1.496394] (camera_frame) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[1.500155] (-) TimerEvent: {}
+[1.509202] (camera_frame) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[1.600333] (-) TimerEvent: {}
+[1.694019] (camera_frame) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[1.700511] (-) TimerEvent: {}
+[1.800812] (-) TimerEvent: {}
+[1.803862] (camera_frame) StdoutLine: {'line': b'-- Override CMake install command with custom implementation using symlinks instead of copying resources\n'}
+[1.860268] (camera_frame) StdoutLine: {'line': b'-- Found rclcpp: 16.0.21 (/opt/ros/humble/share/rclcpp/cmake)\n'}
+[1.900989] (-) TimerEvent: {}
+[2.001271] (-) TimerEvent: {}
+[2.101740] (-) TimerEvent: {}
+[2.104293] (camera_frame) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[2.113374] (camera_frame) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[2.132419] (camera_frame) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[2.156209] (camera_frame) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[2.185314] (camera_frame) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[2.201906] (-) TimerEvent: {}
+[2.267267] (camera_frame) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[2.274648] (camera_frame) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[2.302168] (-) TimerEvent: {}
+[2.402484] (-) TimerEvent: {}
+[2.502900] (-) TimerEvent: {}
+[2.603367] (-) TimerEvent: {}
+[2.704017] (-) TimerEvent: {}
+[2.804320] (-) TimerEvent: {}
+[2.904624] (-) TimerEvent: {}
+[3.004958] (-) TimerEvent: {}
+[3.105264] (-) TimerEvent: {}
+[3.205730] (-) TimerEvent: {}
+[3.306080] (-) TimerEvent: {}
+[3.406380] (-) TimerEvent: {}
+[3.506784] (-) TimerEvent: {}
+[3.607084] (-) TimerEvent: {}
+[3.707390] (-) TimerEvent: {}
+[3.807700] (-) TimerEvent: {}
+[3.853739] (camera_frame) StdoutLine: {'line': b'-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  \n'}
+[3.908019] (-) TimerEvent: {}
+[4.008611] (-) TimerEvent: {}
+[4.109214] (-) TimerEvent: {}
+[4.209623] (-) TimerEvent: {}
+[4.309926] (-) TimerEvent: {}
+[4.410204] (-) TimerEvent: {}
+[4.510492] (-) TimerEvent: {}
+[4.610809] (-) TimerEvent: {}
+[4.711234] (-) TimerEvent: {}
+[4.811590] (-) TimerEvent: {}
+[4.911905] (-) TimerEvent: {}
+[5.012226] (-) TimerEvent: {}
+[5.112588] (-) TimerEvent: {}
+[5.213336] (-) TimerEvent: {}
+[5.313643] (-) TimerEvent: {}
+[5.413943] (-) TimerEvent: {}
+[5.478148] (camera_frame) StdoutLine: {'line': b'-- Found FastRTPS: /opt/ros/humble/include  \n'}
+[5.514094] (-) TimerEvent: {}
+[5.614476] (-) TimerEvent: {}
+[5.714801] (-) TimerEvent: {}
+[5.815067] (-) TimerEvent: {}
+[5.915459] (-) TimerEvent: {}
+[6.015815] (-) TimerEvent: {}
+[6.116117] (-) TimerEvent: {}
+[6.216508] (-) TimerEvent: {}
+[6.316796] (-) TimerEvent: {}
+[6.417072] (-) TimerEvent: {}
+[6.517358] (-) TimerEvent: {}
+[6.617637] (-) TimerEvent: {}
+[6.718021] (-) TimerEvent: {}
+[6.818318] (-) TimerEvent: {}
+[6.918677] (-) TimerEvent: {}
+[7.019052] (-) TimerEvent: {}
+[7.119541] (-) TimerEvent: {}
+[7.220100] (-) TimerEvent: {}
+[7.361314] (-) TimerEvent: {}
+[7.461644] (-) TimerEvent: {}
+[7.562363] (-) TimerEvent: {}
+[7.662926] (-) TimerEvent: {}
+[7.763254] (-) TimerEvent: {}
+[7.863617] (-) TimerEvent: {}
+[7.964004] (-) TimerEvent: {}
+[8.064430] (-) TimerEvent: {}
+[8.164837] (-) TimerEvent: {}
+[8.265176] (-) TimerEvent: {}
+[8.365431] (-) TimerEvent: {}
+[8.465740] (-) TimerEvent: {}
+[8.566006] (-) TimerEvent: {}
+[8.604003] (camera_frame) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[8.619352] (camera_frame) StdoutLine: {'line': b'-- Looking for pthread.h\n'}
+[8.666228] (-) TimerEvent: {}
+[8.766597] (-) TimerEvent: {}
+[8.867040] (-) TimerEvent: {}
+[8.897373] (camera_frame) StdoutLine: {'line': b'-- Looking for pthread.h - found\n'}
+[8.898284] (camera_frame) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n'}
+[8.967428] (-) TimerEvent: {}
+[9.067804] (-) TimerEvent: {}
+[9.148184] (camera_frame) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n'}
+[9.149367] (camera_frame) StdoutLine: {'line': b'-- Found Threads: TRUE  \n'}
+[9.168004] (-) TimerEvent: {}
+[9.251554] (camera_frame) StdoutLine: {'line': b'-- Found rclcpp_components: 16.0.21 (/opt/ros/humble/share/rclcpp_components/cmake)\n'}
+[9.268164] (-) TimerEvent: {}
+[9.294654] (camera_frame) StdoutLine: {'line': b'-- Found sensor_msgs: 4.9.2 (/opt/ros/humble/share/sensor_msgs/cmake)\n'}
+[9.345498] (camera_frame) StdoutLine: {'line': b'-- Found camera_info_manager: 3.1.13 (/opt/ros/humble/share/camera_info_manager/cmake)\n'}
+[9.362242] (camera_frame) StdoutLine: {'line': b'-- Found cv_bridge: 3.2.1 (/opt/ros/humble/share/cv_bridge/cmake)\n'}
+[9.368362] (-) TimerEvent: {}
+[9.378399] (camera_frame) StdoutLine: {'line': b'-- Found tf2: 0.25.24 (/opt/ros/humble/share/tf2/cmake)\n'}
+[9.383467] (camera_frame) StdoutLine: {'line': b'-- Found tf2_ros: 0.25.24 (/opt/ros/humble/share/tf2_ros/cmake)\n'}
+[9.468559] (-) TimerEvent: {}
+[9.476116] (camera_frame) StdoutLine: {'line': b'-- Found visualization_msgs: 4.9.2 (/opt/ros/humble/share/visualization_msgs/cmake)\n'}
+[9.503470] (camera_frame) StdoutLine: {'line': b'-- Found OpenCV: /usr (found version "4.5.4") found components: core imgproc videoio calib3d \n'}
+[9.568699] (-) TimerEvent: {}
+[9.640598] (camera_frame) StdoutLine: {'line': b'-- Configuring done\n'}
+[9.668873] (-) TimerEvent: {}
+[9.681114] (camera_frame) StdoutLine: {'line': b'-- Generating done\n'}
+[9.694961] (camera_frame) StdoutLine: {'line': b'-- Build files have been written to: /home/cotorrow/dazuoye/build/camera_frame\n'}
+[9.707655] (camera_frame) CommandEnded: {'returncode': 0}
+[9.709478] (camera_frame) JobProgress: {'identifier': 'camera_frame', 'progress': 'build'}
+[9.709713] (camera_frame) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/cotorrow/dazuoye/build/camera_frame', '--', '-j20', '-l20'], 'cwd': '/home/cotorrow/dazuoye/build/camera_frame', 'env': OrderedDict([('USER', 'cotorrow'), ('SHLVL', '0'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/cotorrow'), ('OLDPWD', '/mnt/c/Users/ASUS/Documents/deepseek-harness/default-workspace'), ('ROS_PYTHON_VERSION', '3'), ('WSL_DISTRO_NAME', 'Ubuntu'), ('WAYLAND_DISPLAY', 'wayland-0'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'cotorrow'), ('NAME', 'LAPTOP-BACV0GJI'), ('WSL_INTEROP', '/run/WSL/35877_interop'), ('PULSE_SERVER', 'unix:/mnt/wslg/PulseServer'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('TERM', 'xterm-256color'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/Windows/system32:/mnt/c/Windows:/mnt/c/Windows/System32/Wbem:/mnt/c/Windows/System32/WindowsPowerShell/v1.0/:/mnt/c/Windows/System32/OpenSSH/:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR:/mnt/c/Program Files/dotnet/:/mnt/c/Program Files (x86)/Microsoft SQL Server/160/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/160/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/Client SDK/ODBC/170/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/160/DTS/Binn/:/mnt/c/Program Files (x86)/Windows Kits/8.1/Windows Performance Toolkit/:/mnt/c/Program Files/Tailscale/:/mnt/c/Users/ASUS/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/ASUS/AppData/Local/Python/bin:/mnt/d/Microsoft VS Code/bin:/mnt/c/Users/ASUS/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin:/mnt/d/Microsoft VS Code/bin/copilot-shim'), ('XDG_RUNTIME_DIR', '/mnt/wslg/runtime-dir'), ('DISPLAY', ':0'), ('LANG', 'C.UTF-8'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('PWD', '/home/cotorrow/dazuoye/build/camera_frame'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('WSL2_GUI_APPS_ENABLED', '1'), ('HOSTTYPE', 'x86_64'), ('WSLENV', ''), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[9.769400] (camera_frame) StdoutLine: {'line': b'[ 12%] Building CXX object CMakeFiles/camera_decode.dir/src/decode_node.cpp.o\n'}
+[9.769677] (-) TimerEvent: {}
+[9.770016] (camera_frame) StdoutLine: {'line': b'[ 25%] Building CXX object CMakeFiles/camera_source.dir/src/source_node.cpp.o\n'}
+[9.869852] (-) TimerEvent: {}
+[9.970240] (-) TimerEvent: {}
+[10.070570] (-) TimerEvent: {}
+[10.170874] (-) TimerEvent: {}
+[10.271165] (-) TimerEvent: {}
+[10.371456] (-) TimerEvent: {}
+[10.471751] (-) TimerEvent: {}
+[10.572104] (-) TimerEvent: {}
+[10.672677] (-) TimerEvent: {}
+[10.773135] (-) TimerEvent: {}
+[10.873507] (-) TimerEvent: {}
+[10.973892] (-) TimerEvent: {}
+[11.074329] (-) TimerEvent: {}
+[11.174719] (-) TimerEvent: {}
+[11.274984] (-) TimerEvent: {}
+[11.375276] (-) TimerEvent: {}
+[11.475542] (-) TimerEvent: {}
+[11.575824] (-) TimerEvent: {}
+[11.676075] (-) TimerEvent: {}
+[11.776511] (-) TimerEvent: {}
+[11.876952] (-) TimerEvent: {}
+[11.977357] (-) TimerEvent: {}
+[12.077742] (-) TimerEvent: {}
+[12.178060] (-) TimerEvent: {}
+[12.278383] (-) TimerEvent: {}
+[12.378697] (-) TimerEvent: {}
+[12.478986] (-) TimerEvent: {}
+[12.579344] (-) TimerEvent: {}
+[12.679745] (-) TimerEvent: {}
+[12.780154] (-) TimerEvent: {}
+[12.880554] (-) TimerEvent: {}
+[12.980873] (-) TimerEvent: {}
+[13.081185] (-) TimerEvent: {}
+[13.181505] (-) TimerEvent: {}
+[13.281793] (-) TimerEvent: {}
+[13.382088] (-) TimerEvent: {}
+[13.482437] (-) TimerEvent: {}
+[13.582848] (-) TimerEvent: {}
+[13.683433] (-) TimerEvent: {}
+[13.783963] (-) TimerEvent: {}
+[13.884409] (-) TimerEvent: {}
+[13.984792] (-) TimerEvent: {}
+[14.085116] (-) TimerEvent: {}
+[14.185489] (-) TimerEvent: {}
+[14.285825] (-) TimerEvent: {}
+[14.386199] (-) TimerEvent: {}
+[14.486570] (-) TimerEvent: {}
+[14.586881] (-) TimerEvent: {}
+[14.687280] (-) TimerEvent: {}
+[14.787674] (-) TimerEvent: {}
+[14.888013] (-) TimerEvent: {}
+[14.988376] (-) TimerEvent: {}
+[15.088790] (-) TimerEvent: {}
+[15.189247] (-) TimerEvent: {}
+[15.289628] (-) TimerEvent: {}
+[15.389910] (-) TimerEvent: {}
+[15.490295] (-) TimerEvent: {}
+[15.590674] (-) TimerEvent: {}
+[15.691022] (-) TimerEvent: {}
+[15.791646] (-) TimerEvent: {}
+[15.892155] (-) TimerEvent: {}
+[15.992450] (-) TimerEvent: {}
+[16.092778] (-) TimerEvent: {}
+[16.193102] (-) TimerEvent: {}
+[16.293380] (-) TimerEvent: {}
+[16.393687] (-) TimerEvent: {}
+[16.494174] (-) TimerEvent: {}
+[16.594627] (-) TimerEvent: {}
+[16.694985] (-) TimerEvent: {}
+[16.795316] (-) TimerEvent: {}
+[16.895671] (-) TimerEvent: {}
+[16.996280] (-) TimerEvent: {}
+[17.096927] (-) TimerEvent: {}
+[17.197318] (-) TimerEvent: {}
+[17.297639] (-) TimerEvent: {}
+[17.398012] (-) TimerEvent: {}
+[17.498267] (-) TimerEvent: {}
+[17.511076] (camera_frame) StdoutLine: {'line': b'[ 37%] Linking CXX shared library libcamera_source.so\n'}
+[17.598643] (-) TimerEvent: {}
+[17.699349] (-) TimerEvent: {}
+[17.799833] (-) TimerEvent: {}
+[17.868428] (camera_frame) StdoutLine: {'line': b'[ 37%] Built target camera_source\n'}
+[17.892598] (camera_frame) StdoutLine: {'line': b'[ 50%] Building CXX object CMakeFiles/camera_source_node.dir/src/main.cpp.o\n'}
+[17.900037] (-) TimerEvent: {}
+[18.000550] (-) TimerEvent: {}
+[18.101072] (-) TimerEvent: {}
+[18.201433] (-) TimerEvent: {}
+[18.301834] (-) TimerEvent: {}
+[18.402259] (-) TimerEvent: {}
+[18.502793] (-) TimerEvent: {}
+[18.603306] (-) TimerEvent: {}
+[18.703647] (-) TimerEvent: {}
+[18.803951] (-) TimerEvent: {}
+[18.904293] (-) TimerEvent: {}
+[19.004640] (-) TimerEvent: {}
+[19.104966] (-) TimerEvent: {}
+[19.205275] (-) TimerEvent: {}
+[19.305567] (-) TimerEvent: {}
+[19.405873] (-) TimerEvent: {}
+[19.506183] (-) TimerEvent: {}
+[19.606502] (-) TimerEvent: {}
+[19.706859] (-) TimerEvent: {}
+[19.807258] (-) TimerEvent: {}
+[19.907564] (-) TimerEvent: {}
+[20.007928] (-) TimerEvent: {}
+[20.108506] (-) TimerEvent: {}
+[20.209429] (-) TimerEvent: {}
+[20.309967] (-) TimerEvent: {}
+[20.410298] (-) TimerEvent: {}
+[20.510605] (-) TimerEvent: {}
+[20.610909] (-) TimerEvent: {}
+[20.711421] (-) TimerEvent: {}
+[20.811773] (-) TimerEvent: {}
+[20.912072] (-) TimerEvent: {}
+[21.012430] (-) TimerEvent: {}
+[21.112842] (-) TimerEvent: {}
+[21.213193] (-) TimerEvent: {}
+[21.313547] (-) TimerEvent: {}
+[21.413801] (-) TimerEvent: {}
+[21.514225] (-) TimerEvent: {}
+[21.614594] (-) TimerEvent: {}
+[21.714922] (-) TimerEvent: {}
+[21.815365] (-) TimerEvent: {}
+[21.915682] (-) TimerEvent: {}
+[21.928992] (camera_frame) StdoutLine: {'line': b'[ 62%] Linking CXX executable camera_source_node\n'}
+[22.015862] (-) TimerEvent: {}
+[22.116127] (-) TimerEvent: {}
+[22.216515] (-) TimerEvent: {}
+[22.316944] (-) TimerEvent: {}
+[22.417225] (-) TimerEvent: {}
+[22.517729] (-) TimerEvent: {}
+[22.618297] (-) TimerEvent: {}
+[22.651903] (camera_frame) StdoutLine: {'line': b'[ 62%] Built target camera_source_node\n'}
+[22.718539] (-) TimerEvent: {}
+[22.819135] (-) TimerEvent: {}
+[22.919521] (-) TimerEvent: {}
+[23.020132] (-) TimerEvent: {}
+[23.120639] (-) TimerEvent: {}
+[23.220938] (-) TimerEvent: {}
+[23.321224] (-) TimerEvent: {}
+[23.421472] (-) TimerEvent: {}
+[23.521765] (-) TimerEvent: {}
+[23.622164] (-) TimerEvent: {}
+[23.722596] (-) TimerEvent: {}
+[23.823063] (-) TimerEvent: {}
+[23.923569] (-) TimerEvent: {}
+[24.024072] (-) TimerEvent: {}
+[24.124451] (-) TimerEvent: {}
+[24.224916] (-) TimerEvent: {}
+[24.325561] (-) TimerEvent: {}
+[24.425870] (-) TimerEvent: {}
+[24.526290] (-) TimerEvent: {}
+[24.626741] (-) TimerEvent: {}
+[24.727042] (-) TimerEvent: {}
+[24.827427] (-) TimerEvent: {}
+[24.927945] (-) TimerEvent: {}
+[25.028435] (-) TimerEvent: {}
+[25.128703] (-) TimerEvent: {}
+[25.229145] (-) TimerEvent: {}
+[25.329542] (-) TimerEvent: {}
+[25.429844] (-) TimerEvent: {}
+[25.530145] (-) TimerEvent: {}
+[25.630442] (-) TimerEvent: {}
+[25.730768] (-) TimerEvent: {}
+[25.831124] (-) TimerEvent: {}
+[25.931481] (-) TimerEvent: {}
+[26.031917] (-) TimerEvent: {}
+[26.132273] (-) TimerEvent: {}
+[26.232570] (-) TimerEvent: {}
+[26.332847] (-) TimerEvent: {}
+[26.433152] (-) TimerEvent: {}
+[26.533472] (-) TimerEvent: {}
+[26.633793] (-) TimerEvent: {}
+[26.734195] (-) TimerEvent: {}
+[26.834778] (-) TimerEvent: {}
+[26.935330] (-) TimerEvent: {}
+[27.035753] (-) TimerEvent: {}
+[27.083105] (camera_frame) StdoutLine: {'line': b'[ 75%] Linking CXX shared library libcamera_decode.so\n'}
+[27.135931] (-) TimerEvent: {}
+[27.236411] (-) TimerEvent: {}
+[27.336726] (-) TimerEvent: {}
+[27.437002] (-) TimerEvent: {}
+[27.537384] (-) TimerEvent: {}
+[27.637991] (-) TimerEvent: {}
+[27.738709] (-) TimerEvent: {}
+[27.839094] (-) TimerEvent: {}
+[27.939505] (-) TimerEvent: {}
+[28.039836] (-) TimerEvent: {}
+[28.124806] (camera_frame) StdoutLine: {'line': b'[ 75%] Built target camera_decode\n'}
+[28.140013] (-) TimerEvent: {}
+[28.147173] (camera_frame) StdoutLine: {'line': b'[ 87%] Building CXX object CMakeFiles/decode_node.dir/src/decode_main.cpp.o\n'}
+[28.240262] (-) TimerEvent: {}
+[28.340597] (-) TimerEvent: {}
+[28.440898] (-) TimerEvent: {}
+[28.541335] (-) TimerEvent: {}
+[28.641909] (-) TimerEvent: {}
+[28.742312] (-) TimerEvent: {}
+[28.842762] (-) TimerEvent: {}
+[28.943232] (-) TimerEvent: {}
+[29.043733] (-) TimerEvent: {}
+[29.144043] (-) TimerEvent: {}
+[29.244351] (-) TimerEvent: {}
+[29.344750] (-) TimerEvent: {}
+[29.445039] (-) TimerEvent: {}
+[29.545327] (-) TimerEvent: {}
+[29.645668] (-) TimerEvent: {}
+[29.746164] (-) TimerEvent: {}
+[29.846794] (-) TimerEvent: {}
+[29.947138] (-) TimerEvent: {}
+[30.047560] (-) TimerEvent: {}
+[30.148177] (-) TimerEvent: {}
+[30.248540] (-) TimerEvent: {}
+[30.348965] (-) TimerEvent: {}
+[30.449442] (-) TimerEvent: {}
+[30.549810] (-) TimerEvent: {}
+[30.650140] (-) TimerEvent: {}
+[30.750502] (-) TimerEvent: {}
+[30.850909] (-) TimerEvent: {}
+[30.951268] (-) TimerEvent: {}
+[31.051558] (-) TimerEvent: {}
+[31.151864] (-) TimerEvent: {}
+[31.252158] (-) TimerEvent: {}
+[31.352466] (-) TimerEvent: {}
+[31.452792] (-) TimerEvent: {}
+[31.553122] (-) TimerEvent: {}
+[31.653479] (-) TimerEvent: {}
+[31.753781] (-) TimerEvent: {}
+[31.854121] (-) TimerEvent: {}
+[31.954984] (-) TimerEvent: {}
+[32.055429] (-) TimerEvent: {}
+[32.155821] (-) TimerEvent: {}
+[32.256165] (-) TimerEvent: {}
+[32.356425] (-) TimerEvent: {}
+[32.456708] (-) TimerEvent: {}
+[32.557045] (-) TimerEvent: {}
+[32.657491] (-) TimerEvent: {}
+[32.757865] (-) TimerEvent: {}
+[32.858209] (-) TimerEvent: {}
+[32.958699] (-) TimerEvent: {}
+[33.059053] (-) TimerEvent: {}
+[33.159576] (-) TimerEvent: {}
+[33.260033] (-) TimerEvent: {}
+[33.360320] (-) TimerEvent: {}
+[33.422339] (camera_frame) StdoutLine: {'line': b'[100%] Linking CXX executable decode_node\n'}
+[33.460506] (-) TimerEvent: {}
+[33.560911] (-) TimerEvent: {}
+[33.661474] (-) TimerEvent: {}
+[33.761881] (-) TimerEvent: {}
+[33.862406] (-) TimerEvent: {}
+[33.963165] (-) TimerEvent: {}
+[34.063521] (-) TimerEvent: {}
+[34.163872] (-) TimerEvent: {}
+[34.264194] (-) TimerEvent: {}
+[34.293470] (camera_frame) StdoutLine: {'line': b'[100%] Built target decode_node\n'}
+[34.305040] (camera_frame) CommandEnded: {'returncode': 0}
+[34.306369] (camera_frame) JobProgress: {'identifier': 'camera_frame', 'progress': 'install'}
+[34.313033] (camera_frame) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/cotorrow/dazuoye/build/camera_frame'], 'cwd': '/home/cotorrow/dazuoye/build/camera_frame', 'env': OrderedDict([('USER', 'cotorrow'), ('SHLVL', '0'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/cotorrow'), ('OLDPWD', '/mnt/c/Users/ASUS/Documents/deepseek-harness/default-workspace'), ('ROS_PYTHON_VERSION', '3'), ('WSL_DISTRO_NAME', 'Ubuntu'), ('WAYLAND_DISPLAY', 'wayland-0'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'cotorrow'), ('NAME', 'LAPTOP-BACV0GJI'), ('WSL_INTEROP', '/run/WSL/35877_interop'), ('PULSE_SERVER', 'unix:/mnt/wslg/PulseServer'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('TERM', 'xterm-256color'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/Windows/system32:/mnt/c/Windows:/mnt/c/Windows/System32/Wbem:/mnt/c/Windows/System32/WindowsPowerShell/v1.0/:/mnt/c/Windows/System32/OpenSSH/:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR:/mnt/c/Program Files/dotnet/:/mnt/c/Program Files (x86)/Microsoft SQL Server/160/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/160/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/Client SDK/ODBC/170/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/160/DTS/Binn/:/mnt/c/Program Files (x86)/Windows Kits/8.1/Windows Performance Toolkit/:/mnt/c/Program Files/Tailscale/:/mnt/c/Users/ASUS/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/ASUS/AppData/Local/Python/bin:/mnt/d/Microsoft VS Code/bin:/mnt/c/Users/ASUS/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin:/mnt/d/Microsoft VS Code/bin/copilot-shim'), ('XDG_RUNTIME_DIR', '/mnt/wslg/runtime-dir'), ('DISPLAY', ':0'), ('LANG', 'C.UTF-8'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('PWD', '/home/cotorrow/dazuoye/build/camera_frame'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('WSL2_GUI_APPS_ENABLED', '1'), ('HOSTTYPE', 'x86_64'), ('WSLENV', ''), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[34.322987] (camera_frame) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[34.323898] (camera_frame) StdoutLine: {'line': b'-- Execute custom install script\n'}
+[34.324490] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/lib/libcamera_source.so\n'}
+[34.334622] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/lib/camera_frame/camera_source_node\n'}
+[34.342915] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/lib/libcamera_decode.so\n'}
+[34.350937] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/lib/camera_frame/decode_node\n'}
+[34.358790] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/launch/bringup.launch.py\n'}
+[34.364340] (-) TimerEvent: {}
+[34.366200] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/launch/decode.launch.py\n'}
+[34.373997] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/launch/source.launch.py\n'}
+[34.382997] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/ament_index/resource_index/package_run_dependencies/camera_frame\n'}
+[34.391417] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/ament_index/resource_index/parent_prefix_path/camera_frame\n'}
+[34.403132] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/environment/ament_prefix_path.sh\n'}
+[34.410409] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/environment/ament_prefix_path.dsv\n'}
+[34.418629] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/environment/path.sh\n'}
+[34.426364] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/environment/path.dsv\n'}
+[34.433927] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/local_setup.bash\n'}
+[34.443496] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/local_setup.sh\n'}
+[34.451454] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/local_setup.zsh\n'}
+[34.459881] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/local_setup.dsv\n'}
+[34.464493] (-) TimerEvent: {}
+[34.468414] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/package.dsv\n'}
+[34.478340] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/ament_index/resource_index/packages/camera_frame\n'}
+[34.486634] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/ament_index/resource_index/rclcpp_components/camera_frame\n'}
+[34.495358] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/cmake/camera_frameConfig.cmake\n'}
+[34.504268] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/cmake/camera_frameConfig-version.cmake\n'}
+[34.513503] (camera_frame) StdoutLine: {'line': b'-- Symlinking: /home/cotorrow/dazuoye/install/camera_frame/share/camera_frame/package.xml\n'}
+[34.527664] (camera_frame) CommandEnded: {'returncode': 0}
+[34.551727] (camera_frame) JobEnded: {'identifier': 'camera_frame', 'rc': 0}
+[34.553059] (-) EventReactorShutdown: {}

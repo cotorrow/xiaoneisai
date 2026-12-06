@@ -1,0 +1,106 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-6fe9008dd25ad8df160c.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "camera_frame",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "camera_decode::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-camera_decode-f12a39cc2534ae675909.json",
+					"name" : "camera_decode",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "camera_frame_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-camera_frame_uninstall-5b96d204b1ddbd8c2e6a.json",
+					"name" : "camera_frame_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "camera_source::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-camera_source-01b11fbcf0683b27450f.json",
+					"name" : "camera_source",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "camera_source_node::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-camera_source_node-894aa2b2acf959a0afb5.json",
+					"name" : "camera_source_node",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "decode_node::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-decode_node-8289d78ca272b98d9552.json",
+					"name" : "decode_node",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-8bd8bbc7f7301bf78523.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/cotorrow/dazuoye/build/camera_frame",
+		"source" : "/home/cotorrow/dazuoye/HEU-apriltag/src/camera_frame"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

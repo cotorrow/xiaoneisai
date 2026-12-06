@@ -1,0 +1,1 @@
+/home/cotorrow/dazuoye/build/camera_frame/ament_cmake_environment_hooks/local_setup.bash
