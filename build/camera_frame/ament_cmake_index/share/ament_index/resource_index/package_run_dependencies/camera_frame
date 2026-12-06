@@ -1,1 +1,0 @@
-rclcpp;rclcpp_components;sensor_msgs;std_msgs;camera_info_manager;cv_bridge;geometry_msgs;tf2;tf2_ros;visualization_msgs;libopencv-dev;launch;launch_ros

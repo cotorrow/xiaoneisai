@@ -1,6 +1,0 @@
-Invoking command in '/home/cotorrow/dazuoye/build/camera_frame': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/cotorrow/dazuoye/HEU-apriltag/src/camera_frame -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/cotorrow/dazuoye/install/camera_frame
-Invoked command in '/home/cotorrow/dazuoye/build/camera_frame' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/cotorrow/dazuoye/HEU-apriltag/src/camera_frame -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/cotorrow/dazuoye/install/camera_frame
-Invoking command in '/home/cotorrow/dazuoye/build/camera_frame': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/cotorrow/dazuoye/build/camera_frame -- -j20 -l20
-Invoked command in '/home/cotorrow/dazuoye/build/camera_frame' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/cotorrow/dazuoye/build/camera_frame -- -j20 -l20
-Invoking command in '/home/cotorrow/dazuoye/build/camera_frame': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/cotorrow/dazuoye/build/camera_frame
-Invoked command in '/home/cotorrow/dazuoye/build/camera_frame' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/cotorrow/dazuoye/build/camera_frame

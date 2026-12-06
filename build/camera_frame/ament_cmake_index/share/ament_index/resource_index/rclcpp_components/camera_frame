@@ -1,2 +1,0 @@
-camera_frame::SourceNode;lib/libcamera_source.so
-decode_node::DecodeNode;lib/libcamera_decode.so

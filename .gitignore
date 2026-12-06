@@ -13,3 +13,7 @@ HEU-apriltag/media/
 # 编辑器临时文件
 *.swp
 *~
+
+log/
+build/
+install/
