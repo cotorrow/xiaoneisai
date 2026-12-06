@@ -331,8 +331,11 @@ bool DecodeNode::estimatePoseMulti(const std::vector<std::vector<cv::Point2f>> &
     }
     const auto & op = board_->objPoints[static_cast<size_t>(id)];
     const auto & ip = corners[m];
+    const int row = static_cast<int>(std::lround(op[0].y / square_length_ - 0.5));
+    const float parity_shift = static_cast<float>(
+      (row % 2 == 0) ? -square_length_ : square_length_);
     for (size_t k = 0; k < 4; ++k) {
-      obj.push_back(op[k]);
+      obj.push_back(cv::Point3f(op[k].x + parity_shift, op[k].y, 0.0f));
       img.push_back(ip[k]);
     }
   }
