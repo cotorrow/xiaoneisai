@@ -69,6 +69,11 @@ void drawMarkerIds(cv::Mat & img,
                 cv::Scalar(0, 0, 0), 3, cv::LINE_AA);
     cv::putText(img, txt, anchor, cv::FONT_HERSHEY_SIMPLEX, 0.7,
                 cv::Scalar(255, 255, 255), 1, cv::LINE_AA);
+
+    for (int j = 0; j < 4; ++j) {
+      cv::circle(img, c[j], 4, cv::Scalar(0, 0, 0), -1, cv::LINE_AA);
+      cv::circle(img, c[j], 3, cv::Scalar(0, 0, 255), -1, cv::LINE_AA);
+    }
   }
 }
 
@@ -85,10 +90,11 @@ DecodeNode::DecodeNode(const rclcpp::NodeOptions & options)
 
   blur_ksize_    = declare_parameter<int>("blur_ksize", 5);
 
-  max_pos_jump_    = declare_parameter<double>("max_pos_jump", 0.15);
-  max_angle_jump_  = declare_parameter<double>("max_angle_jump", 20.0);
-  smooth_alpha_    = declare_parameter<double>("smooth_alpha", 0.85);
-  max_hold_frames_ = declare_parameter<int>("max_hold_frames", 8);
+  max_pos_jump_    = declare_parameter<double>("max_pos_jump", 0.2);
+  max_angle_jump_  = declare_parameter<double>("max_angle_jump", 25.0);
+  smooth_alpha_    = declare_parameter<double>("smooth_alpha", 0.7);
+  max_reproj_error_ = declare_parameter<double>("max_reproj_error", 0.0);
+  max_drop_frames_ = static_cast<int>(declare_parameter<int>("max_drop_frames", 3));
 
   center_off_x_    = declare_parameter<double>("center_offset_x", 0.0);
   center_off_y_    = declare_parameter<double>("center_offset_y", 0.0);
@@ -185,48 +191,38 @@ void DecodeNode::onImage(const sensor_msgs::msg::Image::ConstSharedPtr & msg)
   std::vector<int> ids;
   cv::aruco::detectMarkers(clean, dictionary_, corners, ids, params_);
 
-  size_t n_charuco = 0;
   bool pose_ok = false;
-  bool pose_held = false;
+  bool pose_dropped = false;
 
   if (!ids.empty()) {
     drawMarkerIds(vis, corners, ids);
 
-    cv::Mat ch_corners, ch_ids;
-    const int n = cv::aruco::interpolateCornersCharuco(
-      corners, ids, clean, board_, ch_corners, ch_ids, K_, D_);
-    n_charuco = static_cast<size_t>(std::max(n, 0));
 
-    if (n_charuco >= 6) {
-      cv::aruco::drawDetectedCornersCharuco(vis, ch_corners, cv::noArray(),
-                                            cv::Scalar(0, 0, 255));
 
-      cv::Vec3d rvec, tvec;
-      pose_ok = estimatePoseMulti(ch_corners, ch_ids, rvec, tvec);
+    cv::Vec3d rvec, tvec;
+    pose_ok = estimatePoseMulti(corners, ids, rvec, tvec);
 
-      if (pose_ok) {
-        pose_held = !filterPose(rvec, tvec);
-
+    if (pose_ok) {
+      if (filterPose(rvec, tvec)) {
         publishPose(msg->header, rvec, tvec);
 
         drawCenterAxes(vis, rvec, tvec);
       } else {
-        RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000, "位姿求解失败");
+        pose_dropped = true;
       }
     } else {
-      RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
-                           "棋盘角点不足（%zu/6），需要看到更多 marker", n_charuco);
+      RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000, "位姿求解失败");
     }
   } else {
     RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000, "没检测到 marker");
   }
 
-  const char * pose_str = !pose_ok ? "FAIL" : (pose_held ? "HOLD" : "OK");
+  const char * pose_str = !pose_ok ? "FAIL" : (pose_dropped ? "DROP" : "OK");
   const cv::Scalar hud_color = !pose_ok ? cv::Scalar(0, 165, 255)
-                              : (pose_held ? cv::Scalar(0, 255, 255) : cv::Scalar(0, 255, 0));
+                              : (pose_dropped ? cv::Scalar(0, 255, 255) : cv::Scalar(0, 255, 0));
   char text[160];
-  std::snprintf(text, sizeof(text), "markers=%zu  charuco=%zu  pose=%s  hold=%zu",
-                ids.size(), n_charuco, pose_str, n_hold_);
+  std::snprintf(text, sizeof(text), "markers=%zu  pts=%zu  rms=%.2fpx  pose=%s",
+                ids.size(), last_n_pts_, last_rms_, pose_str);
   cv::putText(vis, text, cv::Point(10, 26), cv::FONT_HERSHEY_SIMPLEX, 0.65,
               hud_color, 1, cv::LINE_AA);
 
@@ -321,21 +317,26 @@ void DecodeNode::drawCenterAxes(cv::Mat & img,
   }
 }
 
-bool DecodeNode::estimatePoseMulti(const cv::Mat & chC,
-                                   const cv::Mat & chI,
+bool DecodeNode::estimatePoseMulti(const std::vector<std::vector<cv::Point2f>> & corners,
+                                   const std::vector<int> & ids,
                                    cv::Vec3d & rvec_out,
                                    cv::Vec3d & tvec_out)
 {
   std::vector<cv::Point3f> obj;
   std::vector<cv::Point2f> img;
-  const auto & c3d = board_->chessboardCorners;
-  for (int i = 0; i < chI.rows; ++i) {
-    const int id = (chI.type() == CV_32S) ? chI.at<int>(i)
-                                          : static_cast<int>(chI.at<short>(i));
-    obj.push_back(c3d[static_cast<size_t>(id)]);
-    img.push_back(chC.at<cv::Point2f>(i));
+  for (size_t m = 0; m < corners.size() && m < ids.size(); ++m) {
+    const int id = ids[m];
+    if (id < 0 || static_cast<size_t>(id) >= board_->objPoints.size()) {
+      continue;
+    }
+    const auto & op = board_->objPoints[static_cast<size_t>(id)];
+    const auto & ip = corners[m];
+    for (size_t k = 0; k < 4; ++k) {
+      obj.push_back(op[k]);
+      img.push_back(ip[k]);
+    }
   }
-  if (obj.size() < 4) {
+  if (obj.size() < 8) {
     return false;
   }
 
@@ -348,15 +349,48 @@ bool DecodeNode::estimatePoseMulti(const cv::Mat & chC,
   }
 
   if (n <= 0 || rvecs.empty()) {
-    return cv::aruco::estimatePoseCharucoBoard(chC, chI, board_, K_, D_,
-                                               rvec_out, tvec_out, false);
+    return cv::aruco::estimatePoseBoard(corners, ids, board_, K_, D_,
+                                        rvec_out, tvec_out, false) > 0;
+  }
+
+  std::vector<double> rms(rvecs.size(), 1e18);
+  for (size_t k = 0; k < rvecs.size(); ++k) {
+    std::vector<cv::Point2f> proj;
+    cv::projectPoints(obj, rvecs[k], tvecs[k], K_, D_, proj);
+    double sum = 0.0;
+    for (size_t i = 0; i < proj.size(); ++i) {
+      const cv::Point2f d = proj[i] - img[i];
+      sum += static_cast<double>(d.x) * d.x + static_cast<double>(d.y) * d.y;
+    }
+    rms[k] = std::sqrt(sum / static_cast<double>(proj.size()));
+  }
+
+  double min_rms = 1e18;
+  for (double v : rms) {
+    min_rms = std::min(min_rms, v);
+  }
+
+  if (max_reproj_error_ > 0.0 && min_rms > max_reproj_error_) {
+    return false;
   }
 
   int best = 0;
+  cv::Mat Rp;
   if (has_prev_pose_) {
-    double best_score = 1e18;
-    cv::Mat Rp;
     cv::Rodrigues(prev_rvec_, Rp);
+  }
+
+  if (!has_prev_pose_ || rvecs.size() == 1) {
+    double min_r = 1e18;
+    for (size_t k = 0; k < rvecs.size(); ++k) {
+      if (rms[k] < min_r) {
+        min_r = rms[k];
+        best = static_cast<int>(k);
+      }
+    }
+  } else {
+    int best_cont = 0;
+    double best_score = 1e18;
     for (size_t k = 0; k < rvecs.size(); ++k) {
       cv::Mat R;
       cv::Rodrigues(rvecs[k], R);
@@ -369,7 +403,19 @@ bool DecodeNode::estimatePoseMulti(const cv::Mat & chC,
       const double score = ang + 100.0 * cv::norm(tv - prev_tvec_);
       if (score < best_score) {
         best_score = score;
-        best = static_cast<int>(k);
+        best_cont = static_cast<int>(k);
+      }
+    }
+
+    if (rms[static_cast<size_t>(best_cont)] <= min_rms + 2.0) {
+      best = best_cont;
+    } else {
+      double min_r = 1e18;
+      for (size_t k = 0; k < rvecs.size(); ++k) {
+        if (rms[k] < min_r) {
+          min_r = rms[k];
+          best = static_cast<int>(k);
+        }
       }
     }
   }
@@ -377,6 +423,8 @@ bool DecodeNode::estimatePoseMulti(const cv::Mat & chC,
   const size_t b = static_cast<size_t>(best);
   rvec_out = cv::Vec3d(rvecs[b].at<double>(0), rvecs[b].at<double>(1), rvecs[b].at<double>(2));
   tvec_out = cv::Vec3d(tvecs[b].at<double>(0), tvecs[b].at<double>(1), tvecs[b].at<double>(2));
+  last_n_pts_ = obj.size();
+  last_rms_ = rms[b];
   return true;
 }
 
@@ -411,30 +459,24 @@ bool DecodeNode::filterPose(cv::Vec3d & rvec, cv::Vec3d & tvec)
   const bool over_ang = (max_angle_jump_ > 0.0) && (d_ang > max_angle_jump_);
 
   if (over_pos || over_ang) {
-    ++n_hold_;
-    ++n_hold_consec_;
-    if (n_hold_consec_ <= max_hold_frames_) {
-      rvec = prev_rvec_;
-      tvec = prev_tvec_;
-      if (n_hold_ % 30 == 1) {
-        RCLCPP_WARN(get_logger(),
-                    "位姿跳变被拒绝（Δpos=%.3f m / Δang=%.1f°），保持上一帧（累计 %zu 次）",
-                    d_pos, d_ang, n_hold_);
-      }
+    ++n_drop_consec_;
+    if (n_drop_consec_ <= max_drop_frames_) {
+      RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+                           "位姿跳变超限（Δpos=%.3f m / Δang=%.1f°），丢弃本帧",
+                           d_pos, d_ang);
       return false;
     }
 
-    RCLCPP_WARN(get_logger(),
-                "连续 %d 帧跳变被拒，判定上一帧失效，重新同步（Δpos=%.3f m / Δang=%.1f°）",
-                n_hold_consec_, d_pos, d_ang);
-    n_hold_consec_ = 0;
+    RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+                         "连续 %d 帧超限，判定基准过期，重新同步（Δpos=%.3f m / Δang=%.1f°）",
+                         n_drop_consec_, d_pos, d_ang);
+    n_drop_consec_ = 0;
     prev_rvec_ = rvec;
     prev_tvec_ = tvec;
     return true;
   }
 
-  n_hold_consec_ = 0;
-
+  n_drop_consec_ = 0;
   if (smooth_alpha_ > 0.0 && smooth_alpha_ < 1.0) {
     tvec = prev_tvec_ + (tvec - prev_tvec_) * smooth_alpha_;
 

@@ -39,8 +39,9 @@ private:
                       const cv::Vec3d & rvec,
                       const cv::Vec3d & tvec);
 
-  bool estimatePoseMulti(const cv::Mat & chC,
-                         const cv::Mat & chI,
+
+  bool estimatePoseMulti(const std::vector<std::vector<cv::Point2f>> & corners,
+                         const std::vector<int> & ids,
                          cv::Vec3d & rvec_out,
                          cv::Vec3d & tvec_out);
 
@@ -55,13 +56,12 @@ private:
   double square_length_{0.15};
   double marker_length_{0.12};
   int blur_ksize_{5};
-  double max_pos_jump_{0.15};
-  double max_angle_jump_{20.0};
-  double smooth_alpha_{0.85};
+  double max_pos_jump_{0.2};
+  double max_angle_jump_{25.0};
+  double smooth_alpha_{0.7};
+  double max_reproj_error_{0.0};
   double center_off_x_{0.0};
   double center_off_y_{0.0};
-  int max_hold_frames_{8};
-  int n_hold_consec_{0};
   std::string board_frame_{"charuco_board"};
 
   cv::Mat K_;
@@ -71,7 +71,10 @@ private:
   bool has_prev_pose_{false};
   cv::Vec3d prev_rvec_;
   cv::Vec3d prev_tvec_;
-  size_t n_hold_{0};
+  size_t last_n_pts_{0};
+  double last_rms_{0.0};
+  int n_drop_consec_{0};
+  int max_drop_frames_{3};
 
   cv::Ptr<cv::aruco::Dictionary> dictionary_;
   cv::Ptr<cv::aruco::DetectorParameters> params_;
